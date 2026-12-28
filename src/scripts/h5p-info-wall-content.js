@@ -144,7 +144,7 @@ export default class InfoWallContent {
       this.readText = text;
     }
 
-    this.readField.innerHTML = this.readText;
+    this.readField.innerText = this.readText;
 
     setTimeout(() => {
       // Stop combining when done reading
@@ -224,9 +224,17 @@ export default class InfoWallContent {
     // Display no matches message
     if (this.visiblePanels === 0) {
       this.message.classList.remove('h5p-info-wall-display-none');
-      this.message.innerHTML = this.params.dictionary
-        .get('l10n.noMatchesForFilter')
-        .replace(/@query/g, `<span class="h5p-info-wall-query-text">${query}</span>`);
+      this.message.innerHTML = '';
+      this.params.dictionary.get('l10n.noMatchesForFilter').split('@query').forEach((text, index) => {
+        if (index > 0) {
+          const queryText = document.createElement('span');
+          queryText.classList.add('h5p-info-wall-query-text');
+          queryText.innerText = query;
+          this.message.append(queryText);
+        }
+
+        this.message.append(text);
+      });
     }
     else {
       this.message.classList.add('h5p-info-wall-display-none');
